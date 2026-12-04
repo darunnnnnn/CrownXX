@@ -97,27 +97,35 @@
         var pageReady = new Promise(function (r) { if (document.readyState !== 'loading') r(); else document.addEventListener('DOMContentLoaded', r); });
         Promise.all([fontsReady, pageReady]).then(function () { ready = true; });
         function ease(x) { return 1 - Math.pow(1 - x, 3); }
-        function frame(now) {
-          var t = now - t0, target;
-          if (ready && t >= MIN || t >= MAX) target = 100;
-          else target = Math.min(ready ? 99 : 90, ease(Math.min(1, t / MIN)) * 100);
-          shown += (target - shown) * (target === 100 ? 0.22 : 0.12);
-          if (target === 100 && shown > 99.5) shown = 100;
-          var v = Math.round(shown);
+        function paint(v) {
+          v = Math.round(v);
           n.textContent = (v < 10 ? '00' : v < 100 ? '0' : '') + v;
-          b.style.transform = 'scaleX(' + (shown / 100) + ')';
-          if (shown === 100 && !done) {
-            done = true;
-            setTimeout(function () {
-              el.classList.add('out');
-              setTimeout(function () { document.documentElement.classList.remove('cx-loading'); }, 450);
-              setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); }, 1600);
-            }, 180);
-            return;
-          }
+          b.style.transform = 'scaleX(' + (v / 100) + ')';
+        }
+        function finish() {
+          if (done) return;
+          done = true;
+          paint(100);
+          setTimeout(function () {
+            el.classList.add('out');
+            setTimeout(function () { document.documentElement.classList.remove('cx-loading'); }, 450);
+            setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); }, 1600);
+          }, 220);
+        }
+        var last = t0, endAt = 0;
+        function frame(now) {
+          if (done) return;
+          var t = now - t0, dt = Math.min(200, now - last), target;
+          last = now;
+          if (ready && t >= MIN || t >= MAX) { target = 100; if (!endAt) endAt = now; }
+          else target = Math.min(ready ? 99 : 90, ease(Math.min(1, t / MIN)) * 100);
+          shown += (target - shown) * (1 - Math.pow(0.86, dt / 16)); // frame-rate independent
+          if (target === 100 && (shown > 99.5 || now - endAt > 350)) return finish();
+          paint(shown);
           requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
+        setTimeout(finish, MAX + 600); // hard stop: never keep the site hidden
       })();
     </script>
     <div id="root"></div>
