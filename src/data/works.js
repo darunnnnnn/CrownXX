@@ -9,6 +9,21 @@ export const embed = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
 export const categories = [
   {
+    slug: 'interior',
+    name: 'Interior Design',
+    blurb: 'Walkthroughs and reveals that let a space sell itself.',
+    format: 'vertical',
+    items: [
+      { id: '1aV7IRKCpuv7dwuQI6wKGBxN2ZT58sULN', title: 'Interior 01' },
+      { id: '1Qwkgu4i1SQbVEPa51Sgr3DIXJvcAvnhw', title: 'Interior 02' },
+      { id: '1GpFYSVPiLSpANc1WfanvOQod6cBTSDO-', title: 'Interior 03' },
+      { id: '1jgqVd8_npEeoanxoLVjstuoU7s6pa-La', title: 'Interior 04' },
+      { id: '1sgMuPbUdJWQbXKhaJkhWDT6x8wg6Ibou', title: 'Interior 05' },
+      { id: '1GhFEKf-jsob_sYs-LvyTQydC3s0loWeP', title: 'Interior 06' },
+      { id: '1plxLXAcxsWJKR8zhuKUADjMjoK7PNAHW', title: 'Interior 07' },
+    ],
+  },
+  {
     slug: 'car-detailing',
     name: 'Car Detailing',
     blurb: 'Showroom-finish reels for detailing studios — every car its own little film.',
@@ -64,21 +79,6 @@ export const categories = [
       { id: '1BLBKDJt0xDcVqFiN2KiEOnjSW9SEADp2', title: 'Creator edit 03' },
       { id: '1JOrc1r7womqpxFTbO5ILCvWaM1kQOASG', title: 'Creator edit 04' },
       { id: '16nRAFE2HtwmydH74HX3afoHPlThyb5sv', title: 'Xbox' },
-    ],
-  },
-  {
-    slug: 'interior',
-    name: 'Interior Design',
-    blurb: 'Walkthroughs and reveals that let a space sell itself.',
-    format: 'vertical',
-    items: [
-      { id: '1aV7IRKCpuv7dwuQI6wKGBxN2ZT58sULN', title: 'Interior 01' },
-      { id: '1Qwkgu4i1SQbVEPa51Sgr3DIXJvcAvnhw', title: 'Interior 02' },
-      { id: '1GpFYSVPiLSpANc1WfanvOQod6cBTSDO-', title: 'Interior 03' },
-      { id: '1jgqVd8_npEeoanxoLVjstuoU7s6pa-La', title: 'Interior 04' },
-      { id: '1sgMuPbUdJWQbXKhaJkhWDT6x8wg6Ibou', title: 'Interior 05' },
-      { id: '1GhFEKf-jsob_sYs-LvyTQydC3s0loWeP', title: 'Interior 06' },
-      { id: '1plxLXAcxsWJKR8zhuKUADjMjoK7PNAHW', title: 'Interior 07' },
     ],
   },
   {
