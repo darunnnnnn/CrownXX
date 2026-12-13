@@ -5,7 +5,7 @@ import useSeo from '../seo.js';
 import { Nav, Footer } from '../components/Layout.jsx';
 import { VideoCard, VideoModal, usePlayer } from '../components/Video.jsx';
 import { categories } from '../data/works.js';
-import { services, AREAS } from '../data/services.js';
+import { services, details, AREAS } from '../data/services.js';
 import { PHONE, PHONE_LINK, WHATSAPP_LINK } from '../config.js';
 
 const CARD_STYLES = [
@@ -17,6 +17,7 @@ const CARD_STYLES = [
 
 export default function Service({ slug }) {
   const svc = services.find((s) => s.slug === slug);
+  const info = details[slug];
   const root = useRef(null);
   useScrollScenes(root, [slug]);
   useSeo('/' + slug);
@@ -35,13 +36,13 @@ export default function Service({ slug }) {
       <Nav />
 
       <section className="work-hero" style={{ paddingBottom: 64 }}>
-        <p className="eyebrow fadein" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block' }} />{svc.eyebrow}
-        </p>
-        <h1>
+        <h1 className="eyebrow fadein" style={{ display: 'flex', alignItems: 'center', gap: 10, margin: 0 }}>
+          <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block' }} />{svc.eyebrow}
+        </h1>
+        <p className="display">
           <span className="w"><span style={{ '--d': '.05s' }}>{svc.h1[0]}</span></span><br />
           <span className="w"><span className="serif acc" style={{ '--d': '.25s' }}>{svc.h1[1]}</span></span>
-        </h1>
+        </p>
         <p className="lead fadein" style={{ '--d': '.5s' }}>{svc.intro}</p>
         <div className="fadein" style={{ '--d': '.65s', display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap' }}>
           <a className="btn-dark" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" style={{ padding: '16px 32px', fontSize: 17, minHeight: 52 }}>Share your budget</a>
@@ -86,6 +87,35 @@ export default function Service({ slug }) {
           {videos.map(({ item, category }) => <VideoCard key={item.id} item={item} category={category} onOpen={player.onOpen} showCategory />)}
         </div>
         <VideoModal {...player} />
+      </section>
+
+      <section style={{ padding: '0 24px 100px' }}>
+        <div className="svc-about">
+          <div>
+            <h2>{info.aboutTitle}</h2>
+            {info.about.map((para, i) => <p key={i}>{para}</p>)}
+          </div>
+          <div>
+            <h2 className="eyebrow" style={{ fontSize: 15, marginBottom: 18 }}>Who it's for</h2>
+            <ul className="svc-who">
+              {info.who.map((w) => <li key={w}>{w}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section style={{ padding: '0 24px 100px' }}>
+        <div style={{ maxWidth: 900, margin: '0 auto' }}>
+          <h2 style={{ fontSize: 'clamp(32px, 3.6vw, 52px)', letterSpacing: '-0.04em', fontWeight: 700, lineHeight: 1, marginBottom: 28 }}>Questions people ask</h2>
+          <div className="faq">
+            {info.faqs.map(([q, a]) => (
+              <details key={q}>
+                <summary><h3>{q}</h3><span aria-hidden="true" className="faq-ic" /></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section style={{ padding: '0 24px 120px' }}>

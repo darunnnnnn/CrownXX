@@ -62,14 +62,14 @@ export default function Home() {
       {/* HERO — the CrownX model, first thing anyone reads */}
       <section id="top" data-scene="exit" style={s('position: relative; min-height: min(100svh, 920px); display: flex; align-items: center; justify-content: center; padding: 120px 24px 170px; background: #fbfbfd')}>
         <div className="hc-copy" style={s('position: relative; max-width: 1000px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px')}>
-          <p className="fadein" style={s('font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6e6e73; display: flex; align-items: center; gap: 10px')}>
-            <span style={s('width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block')} />Your in-house marketing team
-          </p>
-          <h1 style={s('font-size: clamp(52px, 7.6vw, 118px); line-height: 0.98; letter-spacing: -0.048em; font-weight: 700')}>
+          <h1 className="fadein" style={s('font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6e6e73; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; line-height: 1.4')}>
+            <span aria-hidden="true" style={s('width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block')} />Digital marketing &amp; personal branding agency in Coimbatore
+          </h1>
+          <p style={s('font-size: clamp(52px, 7.6vw, 118px); line-height: 0.98; letter-spacing: -0.048em; font-weight: 700')}>
             <W d=".05s">You</W> <W d=".12s">set</W> <W d=".2s">the</W> <W d=".28s">budget.</W><br />
             <W d=".36s">We</W> <W d=".42s">become</W> <W d=".48s">your</W> <W d=".54s">team.</W><br />
             <W d=".62s" className="serif acc">No fixed packages.</W>
-          </h1>
+          </p>
           <p className="fadein" style={s('--d: .8s; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #6e6e73; max-width: 620px')}>
             Your budget. Your call. We make it happen.
           </p>

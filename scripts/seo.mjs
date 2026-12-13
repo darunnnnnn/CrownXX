@@ -5,7 +5,7 @@
 // Page titles/descriptions live in src/data/pages.js; the site address (SITE) too.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { categories, totalVideos, thumb, embed } from '../src/data/works.js';
-import { services, AREAS, AREAS_TEXT } from '../src/data/services.js';
+import { services, details, AREAS, AREAS_TEXT } from '../src/data/services.js';
 import { PAGES, SITE } from '../src/data/pages.js';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -46,8 +46,8 @@ const contact = `<section id="contact"><h2>Tell us your budget. We'll show you w
 
 // ---------- home ----------
 render('/', `${nav}<main>
-<section><p>Your in-house marketing team</p>
-<h1>You set the budget. We become your team. No fixed packages.</h1>
+<section><h1>Digital marketing &amp; personal branding agency in Coimbatore</h1>
+<p>You set the budget. We become your team. No fixed packages.</p>
 <p>Your budget. Your call. We make it happen.</p>
 <p>Digital marketing, personal branding, video shooting and branding for brands in ${AREAS_TEXT}.</p></section>
 <section id="how"><h2>We don't send you a price list. You send us a budget.</h2>
@@ -87,11 +87,15 @@ ${categories.map((c) => `<section id="${c.slug}"><h2>${esc(c.name)}</h2><p>${esc
 // ---------- service pages ----------
 for (const s of services) {
   const path = '/' + s.slug;
+  const d = details[s.slug];
   const vids = s.work.flatMap((cs) => categories.find((c) => c.slug === cs)?.items.slice(0, 3).map((v) => ({ v, cs })) || []);
   render(path, `${nav}<main>
-<section><p>${esc(s.eyebrow)}</p><h1>${esc(s.h1.join(' '))}</h1><p>${esc(s.intro)}</p>
+<section><h1>${esc(s.eyebrow)}</h1><p>${esc(s.h1.join(' '))}</p><p>${esc(s.intro)}</p>
 <p><a href="https://wa.me/917339223955">Share your budget</a> · <a href="tel:+917339223955">Call +91 73392 23955</a></p></section>
 <section><h2>What you get</h2><ul>${s.points.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul></section>
+<section><h2>${esc(d.aboutTitle)}</h2>${d.about.map((x) => `<p>${esc(x)}</p>`).join('')}
+<h2>Who it's for</h2><ul>${d.who.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></section>
+<section><h2>Questions people ask</h2>${d.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>
 <section><h2>How it works</h2><p>You set the budget. We become your team. No fixed packages — we plan the creatives your budget can buy, you approve, we deliver.</p></section>
 <section><h2>Work we've made</h2><ul>${vids.map(({ v }) => `<li><a href="https://drive.google.com/file/d/${v.id}/view">${esc(v.title)}</a></li>`).join('')}</ul><p><a href="/work">See all our work</a></p></section>
 <section><h2>Where we work</h2><p>${esc(s.name)} for brands in ${AREAS_TEXT}.</p></section>
@@ -108,6 +112,10 @@ for (const s of services) {
         provider: { '@id': `${SITE}/#org` },
         areaServed: AREAS.map((a) => ({ '@type': 'Place', name: a })),
         offers: { '@type': 'Offer', description: 'Priced to your budget — no fixed packages.' },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: d.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       },
       {
         '@type': 'BreadcrumbList',
