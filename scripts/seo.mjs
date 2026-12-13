@@ -33,13 +33,13 @@ function page({ path, title, description, ogDescription, body, jsonLd }) {
 }
 
 const nav = `<header><nav><a href="/">CrownX</a> <a href="/#how">How we work</a> <a href="/#services">Services</a> <a href="/work">Work</a> <a href="/#contact">Contact</a></nav></header>`;
-const footer = `<footer><p>CrownX — your in-house marketing team, on your budget. Call <a href="tel:+917339223955">+91 73392 23955</a></p></footer>`;
+const footer = `<footer><p>CrownX — your in-house marketing team, on your budget. Serving Coimbatore, Sulur, Tirupur &amp; Avinashi. Call <a href="tel:+917339223955">+91 73392 23955</a></p></footer>`;
 
 // ---------- home ----------
 const homeBody = `${nav}<main>
 <section><p>Your in-house marketing team</p>
 <h1>You set the budget. We become your team. No fixed packages.</h1>
-<p>Your budget. Your call. We make it happen.</p></section>
+<p>Your budget. Your call. We make it happen.</p><p>In-house marketing team for brands in Coimbatore, Sulur, Tirupur and Avinashi.</p></section>
 <section id="how"><h2>We don't send you a price list. You send us a budget.</h2>
 <ol><li><h3>You set the budget.</h3><p>Any size.</p></li>
 <li><h3>We plan the creatives.</h3><p>You approve.</p></li>
@@ -58,8 +58,8 @@ const homeBody = `${nav}<main>
 
 writeFileSync(new URL('index.html', dist), page({
   path: '/',
-  title: 'CrownX — In-House Marketing Team & Video Content Agency',
-  description: 'CrownX is your in-house marketing team. You set the budget, we plan and make the creatives — reels, ads, shoots, AI videos and long-form. No fixed packages.',
+  title: 'CrownX — In-House Marketing Team & Video Agency in Coimbatore',
+  description: 'Your in-house marketing team in Coimbatore, Sulur, Tirupur and Avinashi. You set the budget, we make reels, ads, shoots and AI videos. No fixed packages.',
   ogDescription: 'You set the budget. We become your team. No fixed packages.',
   body: homeBody,
 }));

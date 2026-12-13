@@ -50,7 +50,10 @@ export function Footer() {
   return (
     <footer style={{ borderTop: '1px solid #e3e3e8', padding: '28px 24px' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '16px 32px', alignItems: 'center', justifyContent: 'space-between', fontSize: 14, color: '#6e6e73' }}>
-        <p>© {new Date().getFullYear()} {AGENCY}. Your in-house marketing team — on your budget.</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <p>© {new Date().getFullYear()} {AGENCY}. Your in-house marketing team — on your budget.</p>
+          <p>Serving Coimbatore · Sulur · Tirupur · Avinashi</p>
+        </div>
         <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'center' }}>
           {links.map((l) => <NavItem key={l.label} l={l} className="navlink" />)}
           <a className="navlink" href={PHONE_LINK} style={{ opacity: 1, fontWeight: 600 }}>{PHONE}</a>

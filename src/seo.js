@@ -5,8 +5,8 @@ const SITE = 'https://crownx.digital';
 
 export const PAGES = {
   '/': {
-    title: 'CrownX — In-House Marketing Team & Video Content Agency',
-    description: 'CrownX is your in-house marketing team. You set the budget, we plan and make the creatives — reels, ads, shoots, AI videos and long-form. No fixed packages.',
+    title: 'CrownX — In-House Marketing Team & Video Agency in Coimbatore',
+    description: 'Your in-house marketing team in Coimbatore, Sulur, Tirupur and Avinashi. You set the budget, we make reels, ads, shoots and AI videos. No fixed packages.',
   },
   '/work': {
     title: `Our Work — ${totalVideos} Videos: Reels, Ads, AI & Long-Form | CrownX`,
