@@ -229,3 +229,9 @@ html{scroll-behavior:smooth}
 .modal-bar span{font-size:13px;opacity:.65;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .mbtn{border:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
 .mbtn:hover{background:rgba(255,255,255,.28)}
+
+/* service pages */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1100px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.svc-grid{grid-template-columns:1fr}}
+.foot-svc{max-width:1200px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}

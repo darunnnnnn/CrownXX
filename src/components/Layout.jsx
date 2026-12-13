@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { AGENCY, PHONE, PHONE_LINK } from '../config.js';
+import { services } from '../data/services.js';
 
 const links = [
   { href: '/#how', label: 'How we work' },
@@ -49,6 +50,9 @@ export function Nav() {
 export function Footer() {
   return (
     <footer style={{ borderTop: '1px solid #e3e3e8', padding: '28px 24px' }}>
+      <nav aria-label="Services" className="foot-svc">
+        {services.map((s) => <Link key={s.slug} className="navlink" to={'/' + s.slug} style={{ padding: '4px 0' }}>{s.name}</Link>)}
+      </nav>
       <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '16px 32px', alignItems: 'center', justifyContent: 'space-between', fontSize: 14, color: '#6e6e73' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <p>© {new Date().getFullYear()} {AGENCY}. Your in-house marketing team — on your budget.</p>

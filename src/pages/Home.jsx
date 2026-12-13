@@ -5,6 +5,7 @@ import useSeo from '../seo.js';
 import { Nav, Footer } from '../components/Layout.jsx';
 import { VideoCard, VideoModal, usePlayer } from '../components/Video.jsx';
 import { categories, totalVideos } from '../data/works.js';
+import { services } from '../data/services.js';
 import { AGENCY, CONTACT_EMAIL, PHONE, PHONE_LINK, WHATSAPP_LINK } from '../config.js';
 
 // Turns the design's inline style strings into React style objects.
@@ -252,6 +253,9 @@ export default function Home() {
               <p style={s('font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6e6e73')}>What we make</p>
               <h2 style={s('font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -0.045em; font-weight: 700')}>Whatever you ask for, <span className="serif acc">in budget.</span></h2>
               <p style={s('font-size: 19px; line-height: 1.45; color: #6e6e73; max-width: 380px')}>One team. Sized to your budget.</p>
+              <div style={s('display: flex; gap: 8px; flex-wrap: wrap; max-width: 420px')}>
+                {services.map((sv) => <Link key={sv.slug} className="chip" to={'/' + sv.slug} style={{ textDecoration: 'none' }}>{sv.name}</Link>)}
+              </div>
               <p aria-hidden="true" style={s('display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px')}>Keep scrolling
                 <svg className="floaty" style={{ animationDuration: '2.4s' }} width="36" height="14" viewBox="0 0 36 14"><path d="M2 7 H32 M26 2 L33 7 L26 12" fill="none" stroke="#1d1d1f" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></p>
             </div>
