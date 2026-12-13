@@ -3,13 +3,14 @@ import useScrollScenes from '../useScrollScenes.js';
 import { Nav, Footer } from '../components/Layout.jsx';
 import { VideoCard, VideoModal, usePlayer } from '../components/Video.jsx';
 import { categories, totalVideos } from '../data/works.js';
-import { AGENCY } from '../config.js';
+import useSeo from '../seo.js';
 
 export default function Work() {
   const root = useRef(null);
   const [filter, setFilter] = useState('all');
   useScrollScenes(root, [filter]);
-  useEffect(() => { window.scrollTo(0, 0); document.title = `Work — ${AGENCY}`; return () => { document.title = `${AGENCY} — Your in-house marketing team`; }; }, []);
+  useSeo('/work');
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const shown = filter === 'all' ? categories : categories.filter((c) => c.slug === filter);
   const flat = useMemo(() => shown.flatMap((c) => c.items.map((item) => ({ item, category: c }))), [shown]);

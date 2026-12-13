@@ -12,7 +12,7 @@ export function VideoCard({ item, category, onOpen, showCategory = false }) {
       {failed ? (
         <span className="ph" style={{ background: 'linear-gradient(160deg,#2a2a2e,#1d1d1f)' }} />
       ) : (
-        <img src={thumb(item.id, category.format === 'wide' ? 960 : 600)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+        <img src={thumb(item.id, category.format === 'wide' ? 960 : 600)} alt={`${item.title} — ${category.name} video by CrownX`} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       )}
       <span className="shade" />
       <span className="play"><Play /></span>

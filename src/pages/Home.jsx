@@ -1,6 +1,7 @@
 import { useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import useScrollScenes from '../useScrollScenes.js';
+import useSeo from '../seo.js';
 import { Nav, Footer } from '../components/Layout.jsx';
 import { VideoCard, VideoModal, usePlayer } from '../components/Video.jsx';
 import { categories, totalVideos } from '../data/works.js';
@@ -42,6 +43,7 @@ const STEPS = [
 export default function Home() {
   const root = useRef(null);
   useScrollScenes(root);
+  useSeo('/');
 
   const featured = useMemo(() => {
     const picks = [];
