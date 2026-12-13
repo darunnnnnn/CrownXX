@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { totalVideos } from './data/works.js';
 
-const SITE = 'https://crown-xx.vercel.app';
+const SITE = 'https://crownx.digital';
 
 export const PAGES = {
   '/': {

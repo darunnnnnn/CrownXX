@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { categories, totalVideos, thumb, embed } from '../src/data/works.js';
 
-export const SITE = 'https://crown-xx.vercel.app'; // change here if you move to a custom domain
+export const SITE = 'https://crownx.digital'; // change here if you move to a custom domain
 const dist = new URL('../dist/', import.meta.url);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const today = new Date().toISOString().slice(0, 10);
